@@ -8,6 +8,7 @@ A Lean 4 proof, with an interactive web page, of this theorem:
 
 - `lean/` holds the proof, built on Mathlib.
 - `web/` holds the page: movable tiles, and the four steps of the argument.
+  It is published at <https://crnlicp.github.io/squares/> on every push to `main`.
 - [Plan.md](Plan.md) explains the proof design and maps the sources to Lean names.
 
 ## Setup

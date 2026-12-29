@@ -100,9 +100,9 @@ The page illustrates and does not prove. Its overlap test has a tolerance of
 - [x] Axiom check
 - [x] Web page and tests
 - [x] Setup and check scripts, CI workflow
+- [x] GitHub Pages workflow (`.github/workflows/pages.yml`)
 
 ## Possible next steps
 
 - Formalize Lemmas 3 and 5, which would also cover the paper's own route.
 - Restate the theorem for a container in any position and orientation.
-- Publish the page with GitHub Pages.
