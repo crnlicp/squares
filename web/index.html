@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="An interactive companion to a Lean proof that five unit squares need a square of side 2 + 1/√2." />
+    <title>Five squares</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -5 10 10'%3E%3Cpath fill='%231d6b5c' d='M0-4 4 0 0 4-4 0z'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header>
+      <h1>Five squares in a square</h1>
+      <p class="lead">
+        Five unit squares with disjoint interiors fit in a square of side <i>L</i> only if
+        <span class="math"><i>L</i> ≥ 2 + 1/√2 ≈ 2.7071</span>. At that side there is exactly one way to do it.
+      </p>
+    </header>
+
+    <main>
+      <section class="play" aria-labelledby="play-title">
+        <div class="stage">
+          <svg id="board" tabindex="0" role="application"
+            aria-label="Board with five movable tiles. Keys 1 to 5 select a tile, arrow keys move it, square brackets turn it."></svg>
+        </div>
+        <div class="controls">
+          <h2 id="play-title">Try it</h2>
+          <div class="buttons">
+            <button type="button" id="preset-loose">Room to spare</button>
+            <button type="button" id="preset-optimal">Optimal packing</button>
+            <button type="button" id="preset-small">Too small</button>
+          </div>
+          <label for="side"><span>Board side <i>L</i></span><output id="side-value"></output></label>
+          <input id="side" type="range" min="2" max="3.6" step="any" />
+          <label for="angle"><span id="angle-label"></span><output id="angle-value"></output></label>
+          <input id="angle" type="range" min="0" max="89.9" step="0.1" />
+          <div id="status" class="status">
+            <strong id="verdict" role="status"></strong>
+            <p id="problems"></p>
+          </div>
+          <p id="bound"></p>
+          <p id="pair"></p>
+          <p class="hint">
+            Drag a tile to move it. With the board focused, keys 1–5 select a tile, arrows move
+            it (Shift for fine steps) and [ ] turn it.
+          </p>
+        </div>
+      </section>
+
+      <section class="proof" aria-labelledby="proof-title">
+        <h2 id="proof-title">Why it is true</h2>
+
+        <article>
+          <svg id="s1" role="img" aria-label="A tilted unit square with its inscribed axis-parallel square"></svg>
+          <div>
+            <h3>Every tile contains an upright square</h3>
+            <p>
+              A unit square with horizontal extent <i>u</i> contains the upright square of side
+              1/<i>u</i> with the same centre. Since <i>u</i> + 1/<i>u</i> ≥ 2, tilting a tile never
+              helps it stay away from a point. The best case is <i>u</i> = 1, an upright tile.
+            </p>
+            <label for="s1-tilt"><span>Tilt</span><output id="s1-tilt-value"></output></label>
+            <input id="s1-tilt" type="range" min="0" max="45" step="1" value="22" />
+            <p class="out" id="s1-out"></p>
+            <p class="lean"><code>distance_bound</code> in <code>DistanceBound.lean</code></p>
+          </div>
+        </article>
+
+        <article>
+          <svg id="s2" role="img" aria-label="A tile pushed into a corner, away from a central disk"></svg>
+          <div>
+            <h3>Avoiding a central disk costs √2 <i>r</i></h3>
+            <p>
+              Push the tile into a corner, as far as possible from a disk of radius <i>r</i>. The
+              upright square inside it still reaches the disk unless
+              <span class="math"><i>L</i> ≥ <i>u</i> + 1/<i>u</i> + √2 <i>r</i></span>, which is at least 2 + √2 <i>r</i>. Equality
+              needs an upright tile in a corner. The board is drawn with side <span class="math"><i>u</i> + 1/<i>u</i> + √2 <i>r</i></span>.
+            </p>
+            <label for="s2-tilt"><span>Tilt</span><output id="s2-tilt-value"></output></label>
+            <input id="s2-tilt" type="range" min="0" max="45" step="1" value="20" />
+            <label for="s2-r"><span>Radius <i>r</i></span><output id="s2-r-value"></output></label>
+            <input id="s2-r" type="range" min="0.1" max="1.2" step="0.05" value="0.5" />
+            <p class="out" id="s2-out"></p>
+            <p class="lean"><code>central_disk</code> in <code>Area.lean</code></p>
+          </div>
+        </article>
+
+        <article>
+          <svg id="s3" role="img" aria-label="A corner tile touching the disk inside a second tile"></svg>
+          <div>
+            <h3>Two centres share a quadrant</h3>
+            <p>
+              There are five centres and four quadrants. In the shared quadrant, one tile <i>S</i>
+              must avoid the disk of radius ½ inside the other, <i>T</i>, so
+              <span class="math"><i>L</i> ≥ 2 + 1/√2</span>. At equality <i>S</i> is upright and a vertex of it touches the disk on
+              the diagonal. Turn <i>T</i>: only at 45° does that vertex stay out of its interior.
+            </p>
+            <label for="s3-tilt"><span>Tilt of <i>T</i></span><output id="s3-tilt-value"></output></label>
+            <input id="s3-tilt" type="range" min="0" max="45" step="1" value="25" />
+            <p class="out" id="s3-out"></p>
+            <p class="lean"><code>pair_bound</code> in <code>Pair.lean</code></p>
+          </div>
+        </article>
+
+        <article>
+          <svg id="s4" role="img" aria-label="The optimal packing"></svg>
+          <div>
+            <h3>Everything else is forced</h3>
+            <p>
+              At equality <i>T</i> sits exactly in the middle. The other four tiles avoid its disk,
+              so each fills a corner. No two can take the same corner, so all four corners are
+              used. This is the only packing, up to relabelling the tiles.
+            </p>
+            <p class="lean">
+              <code>five_squares_optimal</code> and <code>five_squares_unique</code> in
+              <code>Main.lean</code>
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        The proofs are checked by Lean. This page only draws them, using floating-point
+        arithmetic. Optimality is due to Frits Göbel (1979). The uniqueness theorem is from Mohsen
+        Karimi’s 2026 preprint, and the short argument shown here is from the Squares Project note
+        on issue 1440.
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

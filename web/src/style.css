@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #17222b;
+  --muted: #55636e;
+  --rule: #d5dde2;
+  --board: #f6f8f9;
+  --tile: #2f6394;
+  --tile-fill: #d5e3f0;
+  --green: #1d6b5c;
+  --green-fill: #cfe7e0;
+  --contact: #a8480f;
+  --disk-fill: #f7dfc1;
+  --bad: #b3261e;
+  --bad-fill: #f6cfcb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12181d;
+    --text: #e6ecef;
+    --muted: #a2b0b9;
+    --rule: #33414b;
+    --board: #1a2229;
+    --tile: #8fbce4;
+    --tile-fill: #27445f;
+    --green: #7fd0bd;
+    --green-fill: #1f4d43;
+    --contact: #f0a164;
+    --disk-fill: #5a3c20;
+    --bad: #ff9d94;
+    --bad-fill: #6b2621;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 68rem;
+  padding: 2.5rem 1.25rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { margin: 0 0 0.5rem; font-size: 2.1rem; }
+h2 { margin: 0 0 1rem; font-size: 1.4rem; }
+h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+p { margin: 0 0 0.75rem; }
+.lead { max-width: 42rem; font-size: 1.1rem; }
+
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2rem;
+  margin: 2rem 0 3.5rem;
+}
+
+svg { display: block; width: 100%; }
+#board { touch-action: none; user-select: none; }
+#board:focus-visible { outline: 2px solid var(--tile); outline-offset: 2px; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+button {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--tile);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: var(--tile-fill); }
+
+label { display: flex; justify-content: space-between; }
+output, .out { font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; margin: 0.35rem 0 1rem; accent-color: var(--tile); }
+
+/* Room for two lines, so the text below does not jump while dragging. */
+.status { min-height: 5.25rem; }
+.status strong { font-size: 1.15rem; }
+.status[data-state="ok"] strong { color: var(--green); }
+.status[data-state="bad"] strong { color: var(--bad); }
+#pair { min-height: 3.1rem; }
+.hint, .lean, footer { color: var(--muted); font-size: 0.9rem; }
+
+.proof article {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+.proof article > div { max-width: 36rem; }
+.out { font-weight: 600; }
+.math { white-space: nowrap; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+footer p { max-width: 42rem; }
+
+/* Drawings. Strokes keep their width at every scale. */
+svg * { vector-effect: non-scaling-stroke; }
+.container { fill: var(--board); stroke: var(--text); stroke-width: 1.5; }
+.axis { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 4 4; }
+.hull { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; }
+.tile { fill: var(--tile-fill); fill-opacity: 0.75; stroke: var(--tile); stroke-width: 1.5; }
+.tile.central, .inner { fill: var(--green-fill); fill-opacity: 0.75; stroke: var(--green); stroke-width: 1.5; }
+#board .tile { cursor: grab; }
+#board .tile.selected { stroke-width: 3; }
+#board .tile.bad { fill: var(--bad-fill); stroke: var(--bad); }
+.disk { fill: var(--disk-fill); fill-opacity: 0.7; stroke: var(--contact); }
+.radius { stroke: var(--contact); stroke-width: 2; }
+.contact { fill: var(--contact); }
+.contact.inside { fill: var(--bad); }
+.dot { fill: var(--green); }
+.pair-ring { fill: none; stroke: var(--contact); stroke-width: 2; pointer-events: none; }
+.label { fill: var(--text); font-size: 0.11px; font-style: italic; text-anchor: middle; }
+.tile-number { fill: var(--text); font-size: 0.16px; text-anchor: middle; pointer-events: none; }
+
+@media (max-width: 44rem) {
+  body { padding-top: 1.5rem; }
+  .play, .proof article { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .proof article svg { max-width: 17rem; }
+}
