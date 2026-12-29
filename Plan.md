@@ -75,7 +75,7 @@ note's argument replaces.
 
 ## A remark on the paper
 
-The paper leaves open whether its cutoff `r < 4 - 2√2` can be removed. The note
+The paper suspects that its cutoff `r < 4 - 2√2` is an artefact of the method. The note
 removes it from Theorem 2. `key_inequality` removes it from Proposition 4 too.
 With `t = cos ω + sin ω` the inscribed square gives `W(ω - θ) ≥ t/u`, and `t ≤ √2`
 gives `2r ≥ √2 r t`. Adding them and using `u + 1/u ≥ 2` finishes the proof.
@@ -96,8 +96,8 @@ The page illustrates and does not prove. Its overlap test has a tolerance of
 ## Status
 
 - [x] Lean project, pinned toolchain and Mathlib
-- [ ] Definitions, main theorem, central disk theorem, Proposition 4 (written, not yet compiled)
-- [ ] Axiom check (written, not yet run)
+- [x] Definitions, main theorem, central disk theorem, Proposition 4
+- [x] Axiom check
 - [x] Web page and tests
 - [x] Setup and check scripts, CI workflow
 

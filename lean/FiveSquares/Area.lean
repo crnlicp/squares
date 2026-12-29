@@ -25,7 +25,8 @@ lemma far_of_volume_eq_zero {r : ℝ} {S : Set Plane} (hS : IsUnitSquare S)
   have hpos := (hU.inter isOpen_interior).measure_pos volume hne
   refine hpos.ne' (measure_mono_null ?_ h)
   rintro p ⟨hp1, hp2⟩
-  exact ⟨interior_subset hp2, le_of_lt hp1⟩
+  have hp : p.1 ^ 2 + p.2 ^ 2 < r ^ 2 := hp1
+  exact ⟨interior_subset hp2, hp.le⟩
 
 /-- **Theorem 2**, for every `r > 0`. A unit square in `board L` that shares no area with
 the central disk of radius `r` forces `L ≥ 2 + √2 r`. At equality it is a corner tile. -/
@@ -45,7 +46,8 @@ theorem central_disk_sharp {r : ℝ} (hr : 0 < r) (e : Bool × Bool) :
   have hpos : 0 < √2 * r := by positivity
   refine ⟨isUnitSquare_cornerTile _ e, cornerTile_subset_board _ (by linarith) e, ?_⟩
   refine measure_mono_null (t := {(sgn e.1 * (√2 * r / 2), sgn e.2 * (√2 * r / 2))}) ?_
-    (measure_singleton _)
+    (by rw [← singleton_prod_singleton, Measure.volume_eq_prod, Measure.prod_prod,
+      Real.volume_singleton, zero_mul])
   rintro ⟨x, y⟩ ⟨⟨hx, _, hy, _⟩, hd⟩
   simp only [disk, mem_ofPred_eq] at hx hy hd
   have s1 := sgn_sq e.1

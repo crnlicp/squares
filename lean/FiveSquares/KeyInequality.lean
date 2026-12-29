@@ -7,8 +7,8 @@ With `u = cos θ + sin θ`, `t = cos ω + sin ω` and `W x = |cos x| + |sin x|`,
 
   `G r θ ω = u + (2 r + W (ω - θ)) / t ≥ 2 + √2 r`
 
-for `0 < r < 4 - 2√2` by concavity, and asks whether the cutoff on `r` is needed.
-It is not. The inscribed square gives `u · W (ω - θ) ≥ t`, and then
+for `0 < r < 4 - 2√2` by concavity, and suspects that the cutoff on `r` is an artefact.
+It is. The inscribed square gives `u · W (ω - θ) ≥ t`, and then
 
   `2 r + W (ω - θ) ≥ √2 r t + t / u ≥ (2 + √2 r - u) t`,
 
