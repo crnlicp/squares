@@ -51,6 +51,20 @@ lemma extreme_of_same_sign {x y a b σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
 
 lemma sgn_cases (b : Bool) : sgn b = 1 ∨ sgn b = -1 := by cases b <;> simp [sgn]
 
+/-- The turned coordinate `a x + b y` of a point `(±q/2, ±q/2)` with `q = 1/√2` is below
+`1/2` in magnitude, unless `2 a b = ±1`. -/
+lemma abs_vertex_lt {a b q : ℝ} (hq : q ^ 2 = 1 / 2) (h : a ^ 2 + b ^ 2 = 1)
+    (lo : -1 < 2 * (a * b)) (hi : 2 * (a * b) < 1) (σ τ : Bool) :
+    |a * (-(sgn σ * (q / 2))) + b * (-(sgn τ * (q / 2)))| < 1 / 2 := by
+  apply abs_lt_of_sq_lt_sq _ (by norm_num)
+  have e : (a * (-(sgn σ * (q / 2))) + b * (-(sgn τ * (q / 2)))) ^ 2
+      = 1 / 8 * (1 + sgn σ * sgn τ * (2 * (a * b))) := by
+    linear_combination (a ^ 2 * q ^ 2 / 4) * sgn_sq σ + (b ^ 2 * q ^ 2 / 4) * sgn_sq τ +
+      (1 / 4 * (a ^ 2 + b ^ 2 + sgn σ * sgn τ * (2 * (a * b)))) * hq + (1 / 8) * h
+  rw [e]
+  rcases sgn_cases σ with hs | hs <;> rcases sgn_cases τ with ht | ht <;>
+    rw [hs, ht] <;> linarith
+
 /-- The pair lemma with the tile of smaller span first. -/
 theorem pair_ordered {L cx cy c s px py c' s' : ℝ} (e : Bool × Bool)
     (h : c ^ 2 + s ^ 2 = 1) (h' : c' ^ 2 + s' ^ 2 = 1) (huv : |c| + |s| ≤ |c'| + |s'|)
@@ -81,7 +95,7 @@ theorem pair_ordered {L cx cy c s px py c' s' : ℝ} (e : Bool × Bool)
       rw [hKq] at hσ; linear_combination hσ
     have e2 : py - sgn τ * (q / 2) - cy = sgn τ * (1 / 2) := by
       rw [hKq] at hτ; linear_combination hτ
-    simp only [mem_setOf_eq, e1, e2, abs_mul, abs_sgn]
+    simp only [mem_ofPred_eq, e1, e2, abs_mul, abs_sgn]
     norm_num
   -- it is not interior to `T`, which forces `T` to have tilt 45°
   have hnot := not_mem_interior_of_disjoint hd hvertex
@@ -93,9 +107,10 @@ theorem pair_ordered {L cx cy c s px py c' s' : ℝ} (e : Bool × Bool)
     have lo' : -1 < 2 * (c' * s') := lt_of_le_of_ne lo (Ne.symm hc.2)
     have hi' : 2 * (c' * s') < 1 := lt_of_le_of_ne hi hc.1
     apply hnot
-    apply mem_interior_tile <;> apply abs_lt_of_sq_lt_sq _ (by norm_num) <;>
-      rcases sgn_cases σ with hs | hs <;> rcases sgn_cases τ with ht | ht <;>
-      simp only [hs, ht] <;> nlinarith
+    have v1 := abs_vertex_lt hq h' lo' hi' σ τ
+    have v2 := abs_vertex_lt (a := -s') (b := c') hq (by linarith) (by linarith) (by linarith) σ τ
+    exact mem_interior_tile (by simpa only [sub_sub_cancel_left] using v1)
+      (by simpa only [sub_sub_cancel_left] using v2)
   have hprod : (c' * s') ^ 2 = 1 / 4 := by
     rcases hsq with h1 | h1
     · rw [show c' * s' = 1 / 2 by linarith]; norm_num

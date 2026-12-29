@@ -47,7 +47,7 @@ theorem central_disk_sharp {r : ℝ} (hr : 0 < r) (e : Bool × Bool) :
   refine measure_mono_null (t := {(sgn e.1 * (√2 * r / 2), sgn e.2 * (√2 * r / 2))}) ?_
     (measure_singleton _)
   rintro ⟨x, y⟩ ⟨⟨hx, _, hy, _⟩, hd⟩
-  simp only [disk, mem_setOf_eq] at hx hy hd
+  simp only [disk, mem_ofPred_eq] at hx hy hd
   have s1 := sgn_sq e.1
   have s2 := sgn_sq e.2
   set m := √2 * r / 2 with hm

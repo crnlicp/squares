@@ -25,8 +25,8 @@ lemma frame_mem_tile {cx cy c s a b : ℝ} (h : c ^ 2 + s ^ 2 = 1)
 /-- A half-unit multiple of `x` equal to `|x|/2`. -/
 lemma exists_half_sign (x : ℝ) : ∃ a : ℝ, |a| ≤ 1 / 2 ∧ a * x = |x| / 2 := by
   rcases le_total 0 x with h | h
-  · exact ⟨1 / 2, by rw [abs_of_pos] <;> norm_num, by rw [abs_of_nonneg h]; ring⟩
-  · exact ⟨-(1 / 2), by rw [abs_neg, abs_of_pos] <;> norm_num,
+  · exact ⟨1 / 2, by norm_num [abs_of_pos], by rw [abs_of_nonneg h]; ring⟩
+  · exact ⟨-(1 / 2), by norm_num [abs_of_pos],
       by rw [abs_of_nonpos h]; ring⟩
 
 /-- **Containment** (paper, equation (2)). A unit square lies in `board L` exactly
@@ -71,12 +71,12 @@ lemma mem_interior_tile {cx cy c s : ℝ} {p : Plane}
     (h1 : |c * (p.1 - cx) + s * (p.2 - cy)| < 1 / 2)
     (h2 : |-s * (p.1 - cx) + c * (p.2 - cy)| < 1 / 2) :
     p ∈ interior (tile cx cy c s) := by
-  have ho : IsOpen {q : Plane | |c * (q.1 - cx) + s * (q.2 - cy)| < 1 / 2 ∧
-      |-s * (q.1 - cx) + c * (q.2 - cy)| < 1 / 2} := by
-    apply IsOpen.inter
-    · exact isOpen_lt (by fun_prop) continuous_const
-    · exact isOpen_lt (by fun_prop) continuous_const
-  exact interior_maximal (fun q hq => ⟨hq.1.le, hq.2.le⟩) ho ⟨h1, h2⟩
+  have ho : IsOpen ({q : Plane | |c * (q.1 - cx) + s * (q.2 - cy)| < 1 / 2} ∩
+      {q : Plane | |-s * (q.1 - cx) + c * (q.2 - cy)| < 1 / 2}) :=
+    (isOpen_lt (by fun_prop) continuous_const).inter (isOpen_lt (by fun_prop) continuous_const)
+  refine interior_maximal ?_ ho ⟨h1, h2⟩
+  rintro q ⟨hq1, hq2⟩
+  exact ⟨le_of_lt hq1, le_of_lt hq2⟩
 
 lemma interior_tile_nonempty (cx cy c s : ℝ) : (interior (tile cx cy c s)).Nonempty :=
   ⟨(cx, cy), mem_interior_tile (by simp) (by simp)⟩
@@ -140,12 +140,12 @@ lemma tile_eq_of_span_one {cx cy c s : ℝ} (h : c ^ 2 + s ^ 2 = 1) (hu : |c| + 
   · have hc : c = 0 := abs_eq_zero.mp h0
     have hs : |s| = 1 := by linarith
     ext p
-    simp only [tile, mem_setOf_eq, hc, zero_mul, zero_add, add_zero, abs_mul, abs_neg, hs, one_mul]
+    simp only [tile, mem_ofPred_eq, hc, zero_mul, zero_add, add_zero, abs_mul, abs_neg, hs, one_mul]
     exact and_comm
   · have hs : s = 0 := abs_eq_zero.mp h0
     have hc : |c| = 1 := by linarith
     ext p
-    simp only [tile, mem_setOf_eq, hs, neg_zero, zero_mul, zero_add, add_zero, abs_mul, hc, one_mul]
+    simp only [tile, mem_ofPred_eq, hs, neg_zero, zero_mul, zero_add, add_zero, abs_mul, hc, one_mul]
 
 lemma sgn_sq (b : Bool) : sgn b * sgn b = 1 := by cases b <;> norm_num [sgn]
 
@@ -158,10 +158,10 @@ lemma tile_eq_cornerTile {L cx cy c s : ℝ} (h : c ^ 2 + s ^ 2 = 1) (hu : |c| +
   rw [tile_eq_of_span_one h hu]
   obtain ⟨e1, e2⟩ := e
   ext p
-  simp only [cornerTile, mem_setOf_eq, abs_le, hx, hy]
+  simp only [cornerTile, mem_ofPred_eq, abs_le, hx, hy]
   cases e1 <;> cases e2 <;> simp only [sgn] <;>
     constructor <;> (intro hp; obtain ⟨_, _⟩ := hp) <;>
-    simp_all only [Bool.false_eq_true, if_true, if_false] <;>
+    simp_all only [Bool.false_eq_true, ite_true, ite_false] <;>
     refine ⟨?_, ?_⟩ <;> first
       | linarith
       | (refine ⟨?_, ?_⟩ <;> linarith)
@@ -198,7 +198,7 @@ lemma tile_eq_diamond {c s : ℝ} (hc : c ^ 2 = 1 / 2) (hs : s ^ 2 = 1 / 2) :
     · intro h1
       exact ⟨(abs_add_le x y).trans h1, (abs_sub x y).trans h1⟩
   ext ⟨x, y⟩
-  simp only [tile, diamond, mem_setOf_eq, sub_zero]
+  simp only [tile, diamond, mem_ofPred_eq, sub_zero]
   rw [← norm1]
   have a1 : |h * x + h * y| ≤ 1 / 2 ↔ |x + y| ≤ h := by rw [← mul_add, scale]
   have a2 : |h * x + -h * y| ≤ 1 / 2 ↔ |x - y| ≤ h := by

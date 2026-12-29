@@ -30,7 +30,7 @@ def tile (cx cy c s : ℝ) : Set Plane :=
        |-s * (p.1 - cx) + c * (p.2 - cy)| ≤ 1 / 2}
 
 /-- The closed unit square with centre `(cx, cy)`, rotated by the angle `θ`. -/
-def unitSquare (cx cy θ : ℝ) : Set Plane := tile cx cy (cos θ) (sin θ)
+noncomputable def unitSquare (cx cy θ : ℝ) : Set Plane := tile cx cy (cos θ) (sin θ)
 
 /-- A set is a unit square if it is one in some position and orientation. -/
 def IsUnitSquare (S : Set Plane) : Prop := ∃ cx cy θ : ℝ, S = unitSquare cx cy θ

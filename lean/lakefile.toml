@@ -1,6 +1,8 @@
 name = "five-squares"
 version = "0.1.0"
 defaultTargets = ["FiveSquares"]
+# These files do not use the Lean module system.
+allowNonModules = true
 
 [leanOptions]
 autoImplicit = false

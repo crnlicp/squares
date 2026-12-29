@@ -51,7 +51,7 @@ lemma cornerTile_disjoint {e e' : Bool × Bool} (h : e ≠ e') :
   cases a <;> cases a' <;> cases b <;> cases b' <;>
     first
       | exact h rfl
-      | (simp only [sgn, Bool.false_eq_true, if_true, if_false] at h1 h2 h3 h4; linarith)
+      | (simp only [sgn, Bool.false_eq_true, ite_true, ite_false] at h1 h2 h3 h4; linarith)
 
 /-- Interior points of the diamond satisfy the strict inequality. -/
 lemma lt_of_mem_interior_diamond {p : Plane} (hp : p ∈ interior diamond) :
@@ -131,7 +131,7 @@ theorem optimalPacking_isPacking : IsPacking K optimalPacking where
 lemma exists_sgn_nonneg (x : ℝ) : 0 ≤ sgn (decide (0 ≤ x)) * x := by
   by_cases h : 0 ≤ x
   · simp [sgn, h]
-  · simp only [sgn, h, decide_false, Bool.false_eq_true, if_false]; linarith
+  · simp only [sgn, h, decide_false, Bool.false_eq_true, ite_false]; linarith
 
 /-- The pigeonhole step: two of five unit squares have centres in a common closed
 quadrant, so the pair lemma applies to them. -/
